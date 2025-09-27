@@ -48,6 +48,9 @@ function initializeApp() {
         }
     });
     
+    // Check for shared prayer in URL
+    checkForSharedPrayer();
+    
     // Initial character count
     updateCharacterCount();
 }
@@ -149,6 +152,20 @@ function storePrayer(prayerData) {
 }
 
 function generateShareableLink(prayerId) {
+    const prayers = JSON.parse(localStorage.getItem('prayers') || '{}');
+    const prayer = prayers[prayerId];
+    
+    if (prayer) {
+        // Encode prayer content in URL for cross-device sharing
+        const encodedPrayer = btoa(encodeURIComponent(JSON.stringify({
+            text: prayer.text,
+            timestamp: prayer.timestamp
+        })));
+        const baseUrl = window.location.origin + window.location.pathname;
+        return `${baseUrl}?shared=${encodedPrayer}`;
+    }
+    
+    // Fallback to old method
     const baseUrl = window.location.origin + window.location.pathname;
     return `${baseUrl}?prayer=${prayerId}`;
 }
@@ -215,8 +232,21 @@ function resetEnvelope() {
 
 function checkForSharedPrayer() {
     const urlParams = new URLSearchParams(window.location.search);
-    const prayerId = urlParams.get('prayer');
     
+    // Check for new URL-based sharing first
+    const sharedData = urlParams.get('shared');
+    if (sharedData) {
+        try {
+            const decodedPrayer = JSON.parse(decodeURIComponent(atob(sharedData)));
+            displaySharedPrayer(null, decodedPrayer);
+            return;
+        } catch (error) {
+            console.error('Error decoding shared prayer:', error);
+        }
+    }
+    
+    // Fallback to old localStorage-based sharing
+    const prayerId = urlParams.get('prayer');
     if (prayerId) {
         displaySharedPrayer(prayerId);
     }
