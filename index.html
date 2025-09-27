@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prayer & Wish Sender - A peaceful place to send your prayers and wishes to God">
+    <title>Prayer & Wish Sender</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Aurora Effects -->
+    <div class="aurora-container">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Spiritual Symbols -->
+   
+
+        <header class="header">
+            <h1 class="title">Prayer & Wish Sender</h1>
+            <p class="subtitle">Send your heartfelt messages to the universe</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Divine Light Effect -->
+            <div class="divine-light">
+                <div class="light-beam"></div>
+                <div class="glow-aura"></div>
+            </div>
+
+            <!-- Envelope Animation Container -->
+            <div class="envelope-container">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelope-flap"></div>
+                    <div class="letter" id="letter">
+                        <div class="letter-content"></div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Prayer/Wish Input Section -->
+            <div class="input-section">
+                <label for="prayer-text" class="input-label">Share your prayer or wish</label>
+                <textarea 
+                    id="prayer-text" 
+                    class="prayer-input" 
+                    placeholder="Write your prayer or wish here... Someone is listening with love and compassion."
+                    maxlength="500"
+                    rows="6"
+                ></textarea>
+                <div class="character-count">
+                    <span id="char-count">0</span>/500
+                </div>
+            </div>
+
+            <!-- Send Button -->
+            <button class="send-button" id="send-button">
+                <span class="button-text">Send </span>
+                <div class="button-glow"></div>
+            </button>
+
+            <!-- Success Message -->
+            <div class="success-message" id="success-message">
+                <div class="success-content">
+                    <h3>Your prayer has been sent with love ✨</h3>
+                    <p>Share this moment of hope:</p>
+                    <div class="share-link-container">
+                        <input type="text" id="share-link" class="share-link" readonly>
+                        <button class="copy-button" id="copy-button">Copy Link</button>
+                    </div>
+                    <button class="new-prayer-button" id="new-prayer-button">Send Another Prayer</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>May your prayers bring you peace and comfort 🙏</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
