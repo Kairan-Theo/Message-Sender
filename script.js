@@ -252,10 +252,18 @@ function checkForSharedPrayer() {
     }
 }
 
-function displaySharedPrayer(prayerId) {
+function displaySharedPrayer(prayerId, prayerData = null) {
     try {
-        const prayers = JSON.parse(localStorage.getItem('prayers') || '{}');
-        const prayer = prayers[prayerId];
+        let prayer;
+        
+        if (prayerData) {
+            // Use directly provided prayer data (from URL)
+            prayer = prayerData;
+        } else if (prayerId) {
+            // Try to get from localStorage (fallback)
+            const prayers = JSON.parse(localStorage.getItem('prayers') || '{}');
+            prayer = prayers[prayerId];
+        }
         
         if (prayer) {
             // Show the shared prayer in a special view
